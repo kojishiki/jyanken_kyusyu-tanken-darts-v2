@@ -1,0 +1,953 @@
+[
+  {
+    "id": "uminonakamichi",
+    "name": "福岡 | 海の中道海浜公園",
+    "mission": "お気に入りの景色を３つ見つけて撮影しよう！",
+    "image": "images/uminonaka.jpg",
+    "extras": [
+      "images/uminonaka-flower.jpeg"
+    ],
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "広場と季節の花を楽しめます。",
+    "pets": "conditional",
+    "petNote": "園内の屋外を一緒に散策。ドッグランは登録・利用条件あり。動物の森など同伴不可の区画があり、園内バスは原則利用できません。",
+    "source": "https://uminaka-park.jp/facility/dogrun/",
+    "petAccess": "屋外の同伴可能エリア・ドッグラン"
+  },
+  {
+    "id": "nokonoshima",
+    "name": "福岡 | のこのしまアイランドパーク",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "花畑と海を眺めながら散策できます。",
+    "pets": "conditional",
+    "petAccess": "園内の同伴可能エリア・ドッグラン",
+    "petNote": "許可された場所以外ではリード必須。島へ渡る船・バスの利用条件も確認してください。",
+    "source": "https://nokonoshima.com/pickup/20260927",
+    "petSource": "https://storage.googleapis.com/studio-design-asset-files/projects/8dO8lw7kOn/s-1x1_69c7bb2f-7fed-4eed-8d73-e55571e9b563.pdf#page=1"
+  },
+  {
+    "id": "farm-itoshima",
+    "name": "福岡 | ファームリゾート糸島",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "自然に囲まれたカフェで休憩できます。",
+    "pets": "conditional",
+    "petAccess": "ドッグラン・カフェ",
+    "petNote": "カフェ併設のドッグラン。カフェの同伴席や犬の利用条件は施設案内で確認。",
+    "source": "https://www.farmresort-itoshima.com/"
+  },
+  {
+    "id": "ohori",
+    "name": "福岡 | 大濠公園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "池の周りを親子で散歩できます。",
+    "pets": "conditional",
+    "petNote": "犬の散歩はリード必須。飲食店など建物内の条件は店舗ごとに確認。",
+    "source": "https://www.ohorikouen.jp/guide/",
+    "petAccess": "屋外の公園で犬同伴OK"
+  },
+  {
+    "id": "chikugo-park",
+    "name": "福岡 | 筑後広域公園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "屋外で散歩や外遊びを楽しめます。",
+    "pets": "conditional",
+    "petAccess": "屋外・登録制ドッグラン",
+    "petNote": "ドッグランは誓約書の提出と利用登録が必要です。",
+    "source": "https://www.ajpark.jp/facilities/dogrun"
+  },
+  {
+    "id": "yoshinogari",
+    "name": "佐賀 | 吉野ヶ里歴史公園",
+    "mission": "昔の暮らしを想像して、発見したことを一つ話そう！",
+    "image": "images/yoshinogari.jpg",
+    "extras": [
+      "images/yoshinogari-flower.jpeg"
+    ],
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "屋外の遺跡や復元建物で歴史を学べます。",
+    "pets": "conditional",
+    "petNote": "リード必須。展示室・復元建物の中・園内バスなどは動物同伴不可。",
+    "source": "https://www.qsr.mlit.go.jp/content/000001096.pdf#page=171",
+    "petAccess": "園内屋外OK・展示や建物内は不可"
+  },
+  {
+    "id": "yoshino-berry",
+    "name": "佐賀 | 吉野ベリー観光農園 ドッグランパーク",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "収穫体験とドッグランはエリアを分けて利用できます。",
+    "pets": "conditional",
+    "petAccess": "ドッグラン・ドッグカフェ",
+    "petNote": "小型犬から大型犬まで遊べる人工芝のラン。いちご狩りへの犬同伴は不可。",
+    "source": "https://www.yoshinoberry.com/yoyaku",
+    "petSource": "https://www.yoshinoberry.com/"
+  },
+  {
+    "id": "marchen-mura",
+    "name": "佐賀 | 森とリスの遊園地 メルヘン村",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "子ども向け遊具や乗り物があります。",
+    "pets": "conditional",
+    "petAccess": "一部アトラクションも犬同伴OK",
+    "petNote": "ドッグランあり。入村時に狂犬病予防注射の証明書が必要です。同伴可能な乗り物は施設案内を確認。",
+    "source": "https://www.marchen-mura.jp/faq/"
+  },
+  {
+    "id": "cafe-fukusia",
+    "name": "佐賀 | カフェフクシア",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "愛犬と一緒に食事や休憩を楽しめます。",
+    "pets": "conditional",
+    "petAccess": "犬同伴のカフェ・ドッグラン",
+    "petNote": "カフェと大小2つのドッグラン。営業時間と利用条件は施設に確認してください。",
+    "source": "https://www.asobo-saga.jp/articles/detail/e8eeb9e7-fa5b-4381-a77f-2a7236479bcd"
+  },
+  {
+    "id": "mcafe-m3",
+    "name": "佐賀 | Mcafe＆M3",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "三瀬の自然の中でカフェ休憩ができます。",
+    "pets": "conditional",
+    "petAccess": "条件付き店内OK・小型犬用ラン",
+    "petNote": "犬の店内同伴には条件があります。ドッグランは小型犬向けです。",
+    "source": "https://www.asobo-saga.jp/articles/detail/e8eeb9e7-fa5b-4381-a77f-2a7236479bcd"
+  },
+  {
+    "id": "huis-ten-bosch",
+    "name": "長崎 | ハウステンボス",
+    "mission": "お気に入りの街並みを一つ見つけよう！",
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "街並みや花を見ながら遊べます。",
+    "pets": "conditional",
+    "petNote": "屋外中心に同伴できます。入場時は同意書が必要です。一部屋内は顔まで覆えるカートやキャリーなど条件あり。",
+    "source": "https://faq.huistenbosch.co.jp/ペットと一緒に建物に入れますか%EF%BC%9F入れないエリアがありますか%EF%BC%9F-6971b945971777dad84855db",
+    "petAccess": "主に屋外OK・一部屋内も条件付き"
+  },
+  {
+    "id": "inasayama",
+    "name": "長崎 | 稲佐山公園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "conditional",
+    "kidNote": "ドッグラン内は子どもの年齢・同伴条件があります。",
+    "pets": "conditional",
+    "petNote": "ドッグランあり。ロープウェイ・スロープカーなど交通手段の同伴条件は個別に確認。",
+    "source": "https://inasayama.info/park/",
+    "petAccess": "屋外・ドッグラン"
+  },
+  {
+    "id": "eboshi",
+    "name": "長崎 | えぼしスポーツの里",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "家族で屋外レジャーを楽しめます。",
+    "pets": "conditional",
+    "petAccess": "屋外・登録制ドッグラン",
+    "petNote": "ドッグランは利用料のほかに登録申請と年間登録料が必要です。",
+    "source": "https://sasebo-eboshi.net/dog_run/"
+  },
+  {
+    "id": "obama-footbath",
+    "name": "長崎 | 小浜温泉足湯 ほっとふっと105",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "海辺で家族も足湯を楽しめます。",
+    "pets": "conditional",
+    "petAccess": "愛犬用の足湯あり",
+    "petNote": "犬用の足湯区画を利用できます。",
+    "source": "https://www.nagasaki-tabinet.com/guide/50084"
+  },
+  {
+    "id": "kujukushima-cruise",
+    "name": "長崎 | 九十九島遊覧船 パールクィーン",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "learning"
+    ],
+    "kids": "conditional",
+    "kidNote": "家族で九十九島の船旅を楽しめます。",
+    "pets": "conditional",
+    "petAccess": "専用ケージで同伴乗船OK",
+    "petNote": "ペット専用ケージに入れた場合に限り乗船可。小型遊覧船は同伴不可です。",
+    "source": "https://www.99cruising.jp/faqp/"
+  },
+  {
+    "id": "aso-cuddly",
+    "name": "熊本 | 阿蘇カドリー・ドミニオン",
+    "mission": "いちばん印象に残った動物を探そう！",
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "動物を観察して楽しめます。",
+    "pets": "conditional",
+    "petNote": "犬・猫のみ同伴可。リードやハーネス、または専用ケージで管理し、犬は狂犬病・混合ワクチンの利用条件を確認してください。",
+    "source": "https://www.cuddly.co.jp/withpet.html",
+    "petAccess": "犬・猫同伴入園OK・一部エリア不可"
+  },
+  {
+    "id": "asobo-kugino",
+    "name": "熊本 | 道の駅 あそ望の郷くぎの",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "conditional",
+    "kidNote": "阿蘇の景色を楽しめる屋外スペースがあります。",
+    "pets": "conditional",
+    "petAccess": "屋外・無料ドッグラン",
+    "petNote": "中学生以下の子どもはドッグランに入場できません。家族と犬で一緒に過ごせる屋外エリアと使い分けてください。",
+    "source": "https://www.aso-kugino.jp/asobou_dogrun.html"
+  },
+  {
+    "id": "senomoto",
+    "name": "熊本 | 瀬の本レストハウス",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "ドライブ途中に高原で休憩できます。",
+    "pets": "conditional",
+    "petAccess": "高原の屋外・ドッグラン",
+    "petNote": "屋外にドッグランがあります。館内の同伴条件は施設に確認。",
+    "source": "https://rest.senomoto.com/topics/590/"
+  },
+  {
+    "id": "daikanbo",
+    "name": "熊本 | 大観峰",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "阿蘇のカルデラを見渡せます。",
+    "pets": "conditional",
+    "petNote": "現地取材情報ではリード着用。売店など館内への入店条件は確認が必要です。",
+    "source": "https://www.asocity-kanko.jp/spot/daikanbou/",
+    "petSource": "https://mofu-mofu.pet/2026/08/20/%E6%84%9B%E7%8A%AC%E3%81%A8%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%95%A3%E7%AD%96%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%B9%E3%83%9D%E3%83%83%E3%83%886%E9%81%B8%EF%BD%9C/",
+    "petAccess": "屋外散策は犬同伴可との取材案内"
+  },
+  {
+    "id": "nabegataki",
+    "name": "熊本 | 鍋ヶ滝",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "conditional",
+    "kidNote": "滝周辺は足元が滑りやすく、歩ける子ども向けです。",
+    "pets": "conditional",
+    "petAccess": "屋外・犬同伴の体験情報あり",
+    "petNote": "犬連れの利用例あり。予約時に同伴条件を確認。滝までは階段と急な坂があり、カートでの移動は困難です。",
+    "source": "https://ogunitown.info/tourism/533/?_sft_information=nature",
+    "petSource": "https://kyuzitsu-inubu.com/spot/detail/107067/"
+  },
+  {
+    "id": "kuju",
+    "name": "大分 | くじゅう花公園",
+    "mission": "好きな花を探して花の名前と花言葉を３つ覚えよう！",
+    "image": "images/kuju.jpg",
+    "extras": [
+      "images/kuju-flower.jpeg"
+    ],
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "舗装されたメインルートをベビーカーでも散策できます。",
+    "pets": "conditional",
+    "petNote": "リード必須。園内ショップへの同伴は控え、ペットと食事をする場合は屋外の指定可能エリアを利用。",
+    "source": "https://www.visit-oita.jp/topics/detail/548",
+    "petAccess": "園内・ドッグラン・屋外飲食エリア"
+  },
+  {
+    "id": "oga-farm",
+    "name": "大分 | おおがファーム",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "季節の花やハーブを観察できます。",
+    "pets": "conditional",
+    "petNote": "愛犬と庭園を散策できます。飲食は同伴できるテラス席を利用。",
+    "source": "https://www.ogafarm.com/shop/index.html",
+    "petAccess": "園内・ドッグラン・カフェのテラス席",
+    "petSource": "https://www.visit-oita.jp/topics/detail/548"
+  },
+  {
+    "id": "inazumi-cave",
+    "name": "大分 | 稲積水中鍾乳洞",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "鍾乳洞や展示を見学できます。",
+    "pets": "conditional",
+    "petAccess": "抱っこひも・カートで洞内同伴OK",
+    "petNote": "食事処を除き、抱っこひもやカートで同伴可。大型犬は持ち込みのペット用カートが必要です。",
+    "source": "https://www.visit-oita.jp/topics/detail/548"
+  },
+  {
+    "id": "forest-beppu",
+    "name": "大分 | フォレストアドベンチャー・別府",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "conditional",
+    "kidNote": "アスレチックには年齢・身長などの条件があります。",
+    "pets": "conditional",
+    "petAccess": "リードまたはケージで森林散策OK",
+    "petNote": "ペットと森林エリアを散策できます。遊具そのものへの同伴可を示す案内ではありません。",
+    "source": "https://www.visit-oita.jp/topics/detail/548"
+  },
+  {
+    "id": "cafe-hal",
+    "name": "大分 | CAFE HAL",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "大分県の子育て支援ポータルでも子どもと楽しめる場所として紹介されています。",
+    "pets": "conditional",
+    "petAccess": "犬同伴の店内席・ドッグラン",
+    "petNote": "犬と一緒に入店できるドッグラン併設カフェ。ランや席の利用条件は施設案内を確認。",
+    "source": "https://kosodatenotane.jp/spots/detail/5300eac4-fb06-4c51-9846-14957fad837b"
+  },
+  {
+    "id": "hokedake",
+    "name": "宮崎 | 法華嶽公園",
+    "mission": "季節の自然を一つ見つけよう！",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "公園には屋外の遊び場があります。",
+    "pets": "conditional",
+    "petNote": "ドッグランは有料で予約・受付が必要です。",
+    "source": "https://www.town.kunitomi.miyazaki.jp/main/tourism/tourism_nature/hokedake/page001561.html",
+    "petAccess": "予約制の貸切ドッグラン"
+  },
+  {
+    "id": "ikoma",
+    "name": "宮崎 | 花の駅 生駒高原",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "季節の花が広がる高原です。",
+    "pets": "conditional",
+    "petAccess": "花畑・ドッグラン",
+    "petNote": "犬との来場可。冬季休園は2026年11月2日から2027年4月上旬ごろまでの予定。開園日は公式のお知らせで確認してください。",
+    "source": "https://www.miyakoh.co.jp/shop/direct/ikoma.html",
+    "petSource": "https://ikomakougen.com/"
+  },
+  {
+    "id": "calme",
+    "name": "宮崎 | ドッグラン＆カフェ CALME",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "遊んだあとにカフェで休憩できます。",
+    "pets": "conditional",
+    "petAccess": "ドッグラン・カフェ",
+    "petNote": "ラン利用には狂犬病予防と混合ワクチンの接種条件があります。同伴できる席や利用方法は施設案内を確認。",
+    "source": "https://calme-pet.com/"
+  },
+  {
+    "id": "dog-garden",
+    "name": "宮崎 | DOG GARDEN",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "conditional",
+    "kidNote": "愛犬を見守りながら屋外で過ごせます。",
+    "pets": "conditional",
+    "petAccess": "登録制ドッグラン",
+    "petNote": "初回登録とワクチン証明が必要です。子どもがランに入る場合の条件は施設に確認。",
+    "source": "https://dog-garden.jp/"
+  },
+  {
+    "id": "aoshima-beach",
+    "name": "宮崎 | AOSHIMA BEACH PARK",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "海辺で散策やカフェ休憩ができます。",
+    "pets": "conditional",
+    "petAccess": "屋外の海辺を犬と散歩",
+    "petNote": "犬の散歩利用例がある海辺です。カフェ店内への同伴やイベント時の扱いは現地で確認。",
+    "source": "https://www.miyazaki-city.tourism.or.jp/spot/10073",
+    "petSource": "https://uminoie-aoshima.stores.jp/about"
+  },
+  {
+    "id": "garden-sora",
+    "name": "鹿児島 | 農園ガーデン空",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "庭園散策と季節の収穫体験を楽しめます。",
+    "pets": "conditional",
+    "petAccess": "ガーデン・カフェ・犬猫同伴の収穫プラン",
+    "petNote": "ガーデンはリードやハーネスで管理。ペット同伴のいちご狩りは専用プランで、開催日と登録・予約条件を確認。",
+    "source": "https://gardensora.com/faq/",
+    "petSource": "https://www.kagoshima-kankou.com/experience/70727"
+  },
+  {
+    "id": "kanoya-rose",
+    "name": "鹿児島 | かのやばら園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "広い園内で季節のばらを観賞できます。",
+    "pets": "conditional",
+    "petAccess": "屋外の園内で犬同伴OK",
+    "petNote": "首輪とリード必須。ロングリードは不可。館内や飲食施設の条件は個別に確認。",
+    "source": "https://www.kagoshima-kankou.com/guide/13111"
+  },
+  {
+    "id": "mijicafe",
+    "name": "鹿児島 | mijicafe",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "家族で食事や休憩ができます。",
+    "pets": "conditional",
+    "petAccess": "店内・テラス同伴OK・小さなドッグラン",
+    "petNote": "店内にリードフックがあり、犬や猫を連れて食事ができます。",
+    "source": "https://www.kagoshima-kankou.com/guide/70729"
+  },
+  {
+    "id": "sakurajima-ferry",
+    "name": "鹿児島 | 桜島フェリー",
+    "mission": "船から桜島を見て、好きな景色を見つけよう！",
+    "moods": [
+      "exciting",
+      "moving",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "親子で桜島を眺める船旅を楽しめます。",
+    "pets": "conditional",
+    "petNote": "鹿児島市の案内では基本的に船内持ち込み可。周囲に配慮して利用してください。",
+    "source": "https://www.city.kagoshima.lg.jp/senpaku/spsoumu/mobile/ferry/guide.html",
+    "petAccess": "船内へのペット持ち込み可"
+  },
+  {
+    "id": "happy-point",
+    "name": "鹿児島 | ハッピーポイント",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving"
+    ],
+    "kids": "ok",
+    "kidNote": "景色を楽しみながら食事ができます。",
+    "pets": "conditional",
+    "petAccess": "犬同伴OKのテラス席",
+    "petNote": "海を望むテラスにリードフックがあります。テラス営業・同伴条件は訪問前に確認。",
+    "source": "https://www.kagoshima-kankou.com/feature/pettourism"
+  },
+  {
+    "id": "fukuoka-zoo",
+    "name": "福岡 | 福岡市動植物園",
+    "mission": "お気に入りの動物を見つけよう！",
+    "moods": [
+      "exciting",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "動物や植物を観察して楽しめます。",
+    "pets": "ng",
+    "petNote": "犬や猫などのペットは持ち込めません。",
+    "source": "https://zoo.city.fukuoka.lg.jp/sp/general/general07",
+    "archived": true
+  },
+  {
+    "id": "dazaifu",
+    "name": "福岡 | 太宰府天満宮",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "learning",
+      "exciting"
+    ],
+    "kids": "ok",
+    "kidNote": "境内で歴史や季節の景色に触れられます。",
+    "pets": "conditional",
+    "petNote": "ペット連れは楼門・回廊内への立ち入りを控えてください。",
+    "source": "https://www.dazaifutenmangu.or.jp/archives/1490",
+    "archived": true
+  },
+  {
+    "id": "maizuru",
+    "name": "福岡 | 舞鶴公園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "moving",
+      "learning",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "福岡城跡を歩ける公園です。",
+    "pets": "conditional",
+    "petNote": "散策はリード着用。売店・飲食店の店内は同伴不可との案内があります。",
+    "source": "https://spring.walkerplus.com/gw/detail/ar1040s45154/data.html",
+    "sourceLabel": "施設の利用情報を見る",
+    "archived": true
+  },
+  {
+    "id": "karatsu-castle",
+    "name": "佐賀 | 唐津城",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "learning",
+      "exciting"
+    ],
+    "kids": "ok",
+    "kidNote": "天守や石垣を見学できます。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://karatsujo.com/user-information/",
+    "archived": true
+  },
+  {
+    "id": "nijinomatsubara",
+    "name": "佐賀 | 虹の松原",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "唐津湾に沿って松林が続く景勝地です。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://www.karatsu-kankou.jp/spots/detail/1/",
+    "archived": true
+  },
+  {
+    "id": "saga-shinrin",
+    "name": "佐賀 | 佐賀県立森林公園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "active",
+      "moving"
+    ],
+    "kids": "ok",
+    "kidNote": "屋外で遊んだり散策したりできる公園です。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://www.shinrinpark.com/use",
+    "archived": true
+  },
+  {
+    "id": "mifuneyama",
+    "name": "佐賀 | 御船山楽園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "moving",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "季節の庭園を楽しめます。園路には階段があります。",
+    "pets": "ng",
+    "petNote": "小型犬を含め、園内へのペット同伴は不可です。",
+    "source": "https://www.mifuneyamarakuen.jp/faq.html",
+    "archived": true
+  },
+  {
+    "id": "glover-garden",
+    "name": "長崎 | グラバー園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "learning",
+      "moving"
+    ],
+    "kids": "ok",
+    "kidNote": "長崎港を望みながら歴史ある洋館を見学できます。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://glover-garden.jp/guide/",
+    "archived": true
+  },
+  {
+    "id": "omura-park",
+    "name": "長崎 | 大村公園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "玖島城跡にあり、桜や花菖蒲が見どころです。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://www.city.omura.nagasaki.jp/kankou/kanko/omuranohana/ohanami/omurakoen.html",
+    "archived": true
+  },
+  {
+    "id": "biopark",
+    "name": "長崎 | 長崎バイオパーク",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "動物の観察やふれあいを楽しめます。",
+    "pets": "ng",
+    "petNote": "動物を放し飼いで展示しているため、ペット同伴入園は不可です。",
+    "source": "https://www.biopark.co.jp/info/faq/",
+    "archived": true
+  },
+  {
+    "id": "kumamoto-castle",
+    "name": "熊本 | 熊本城",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "learning",
+      "exciting"
+    ],
+    "kids": "ok",
+    "kidNote": "大天守・小天守や石垣を観察できます。",
+    "pets": "ng",
+    "petNote": "熊本城の見学エリアはペット入場不可と案内されています。",
+    "source": "https://castle.kumamoto-guide.jp/info/file/pamphlet_ja.pdf#page=1",
+    "archived": true
+  },
+  {
+    "id": "suizenji",
+    "name": "熊本 | 水前寺成趣園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "learning",
+      "moving"
+    ],
+    "kids": "ok",
+    "kidNote": "池を中心にした庭園を散策できます。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://www.suizenji.or.jp/guide/",
+    "archived": true
+  },
+  {
+    "id": "kusasenri",
+    "name": "熊本 | 草千里ヶ浜",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "草原越しに阿蘇の山並みが望めます。放牧地の利用案内を確認してください。",
+    "pets": "unknown",
+    "petNote": "放牧地です。ペットの同伴可能な範囲は事前に確認してください。",
+    "source": "https://www.asocity-kanko.jp/spot/kusasenri/",
+    "archived": true
+  },
+  {
+    "id": "umijigoku",
+    "name": "大分 | 海地獄",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "青く見える温泉池を見学できます。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://www.visit-oita.jp/spots/detail/4589",
+    "archived": true
+  },
+  {
+    "id": "kokonoe-bridge",
+    "name": "大分 | 九重“夢”大吊橋",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving"
+    ],
+    "kids": "ok",
+    "kidNote": "景色を橋から見渡せます。通行条件は公式案内を確認。",
+    "pets": "ng",
+    "petNote": "ペット同伴での渡橋はできません。",
+    "source": "https://yumeooturihashi.com/twn/inquiry.html",
+    "archived": true
+  },
+  {
+    "id": "umitamago",
+    "name": "大分 | うみたまご",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "海の生き物を観察できる水族館です。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://www.umitamago.jp/",
+    "archived": true
+  },
+  {
+    "id": "aoshima-jinja",
+    "name": "宮崎 | 青島神社",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "learning",
+      "moving"
+    ],
+    "kids": "ok",
+    "kidNote": "海辺の参道から青島に渡って参拝できます。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://aoshima-jinja.jp/",
+    "archived": true
+  },
+  {
+    "id": "sun-messe",
+    "name": "宮崎 | サンメッセ日南",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "moving"
+    ],
+    "kids": "ok",
+    "kidNote": "海を望む園内でモアイ像を見られます。",
+    "pets": "ng",
+    "petNote": "公式案内では園内へのペット同伴は不可です。",
+    "source": "https://sun-messe.co.jp/information/",
+    "archived": true
+  },
+  {
+    "id": "florante",
+    "name": "宮崎 | フローランテ宮崎",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "moving",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "花壇や庭園を散策できます。",
+    "pets": "ng",
+    "petNote": "通常はペット同伴不可。対象イベントに限り別途案内があります。",
+    "source": "https://www.florante.or.jp/event-news/floranteqa/",
+    "archived": true
+  },
+  {
+    "id": "miyazaki-museum",
+    "name": "宮崎 | 宮崎県総合博物館",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "learning",
+      "exciting"
+    ],
+    "kids": "ok",
+    "kidNote": "自然や歴史を学べ、敷地内の古民家も見学できます。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://www.miyazaki-city.tourism.or.jp/spot/10016",
+    "archived": true
+  },
+  {
+    "id": "senganen",
+    "name": "鹿児島 | 仙巌園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "learning",
+      "moving"
+    ],
+    "kids": "ok",
+    "kidNote": "桜島を望む庭園で島津家の歴史に触れられます。",
+    "pets": "ng",
+    "petNote": "庭園内へのペット同伴は不可です。",
+    "source": "https://www.senganen.jp/faq/",
+    "archived": true
+  },
+  {
+    "id": "hirakawa-zoo",
+    "name": "鹿児島 | 平川動物公園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "exciting",
+      "learning"
+    ],
+    "kids": "ok",
+    "kidNote": "動物の観察を楽しめます。",
+    "pets": "ng",
+    "petNote": "犬や猫などのペットは同伴入園できません。",
+    "source": "https://hirakawazoo.jp/info/map/",
+    "archived": true
+  },
+  {
+    "id": "kirishima-shinwa",
+    "name": "鹿児島 | 霧島神話の里公園",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "active",
+      "moving"
+    ],
+    "kids": "ok",
+    "kidNote": "景色を眺めながら過ごせる公園。遊具の利用条件を確認してください。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://www.city-kirishima.jp/kirikan/kanko/leisure/kirishimactiku/sisetu.html",
+    "archived": true
+  },
+  {
+    "id": "shiroyama",
+    "name": "鹿児島 | 城山展望台",
+    "mission": "気になった景色や発見を一つ、探検ノートに残そう。",
+    "moods": [
+      "moving",
+      "active"
+    ],
+    "kids": "ok",
+    "kidNote": "鹿児島市街・錦江湾・桜島を眺められます。",
+    "pets": "unknown",
+    "petNote": "同伴条件は公式案内や施設への問い合わせで確認してください。",
+    "source": "https://www.kagoshima-yokanavi.jp/spot/10002",
+    "archived": true
+  }
+]

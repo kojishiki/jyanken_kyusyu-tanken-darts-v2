@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 【学習B3】このファイルのルールは Firebase コンソールの Firestore Database → ルールで公開して使う。
+    // 【学習B3】下のルールで、匿名ログインを含むログイン済み利用者に、登録スポットの投稿の読込・新規作成を許可する。
+    match /tankenPlaces/{placeId}/notes/{noteId} {
+      function validPlace() {
+        return placeId in [
+          'uminonakamichi', 'nokonoshima', 'farm-itoshima', 'ohori', 'chikugo-park',
+          'yoshinogari', 'yoshino-berry', 'marchen-mura', 'cafe-fukusia', 'mcafe-m3',
+          'huis-ten-bosch', 'inasayama', 'eboshi', 'obama-footbath', 'kujukushima-cruise',
+          'aso-cuddly', 'asobo-kugino', 'senomoto', 'daikanbo', 'nabegataki',
+          'kuju', 'oga-farm', 'inazumi-cave', 'forest-beppu', 'cafe-hal',
+          'hokedake', 'ikoma', 'calme', 'dog-garden', 'aoshima-beach',
+          'garden-sora', 'kanoya-rose', 'mijicafe', 'sakurajima-ferry', 'happy-point',
+          'fukuoka-zoo', 'dazaifu', 'maizuru', 'karatsu-castle', 'nijinomatsubara',
+          'saga-shinrin', 'mifuneyama', 'glover-garden', 'omura-park', 'biopark',
+          'kumamoto-castle', 'suizenji', 'kusasenri', 'umijigoku', 'kokonoe-bridge',
+          'umitamago', 'aoshima-jinja', 'sun-messe', 'florante', 'miyazaki-museum',
+          'senganen', 'hirakawa-zoo', 'kirishima-shinwa', 'shiroyama'
+        ];
+      }
+      allow get: if request.auth != null && validPlace();
+      allow list: if request.auth != null && validPlace()
+        && request.query.limit != null && request.query.limit <= 20;
+      function validQuiz(quiz) {
+        return quiz is map && quiz.keys().hasOnly(['question', 'answer'])
+          && quiz.question is string && quiz.question.size() > 0 && quiz.question.size() <= 100
+          && quiz.answer is string && quiz.answer.size() > 0 && quiz.answer.size() <= 100;
+      }
+      function validQuizzes(quizzes) {
+        return quizzes is list && quizzes.size() <= 3
+          && (quizzes.size() < 1 || validQuiz(quizzes[0]))
+          && (quizzes.size() < 2 || validQuiz(quizzes[1]))
+          && (quizzes.size() < 3 || validQuiz(quizzes[2]));
+      }
+      allow create: if request.auth != null && validPlace() && noteId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','name','text','photo','quizzes','createdAt'])
+        && request.resource.data.keys().hasAll(['uid','name','text','photo','quizzes','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 280
+        && request.resource.data.photo is string && request.resource.data.photo.size() <= 140000
+        && (request.resource.data.photo == '' || request.resource.data.photo.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'))
+        && validQuizzes(request.resource.data.quizzes)
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

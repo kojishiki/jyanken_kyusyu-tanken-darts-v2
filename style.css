@@ -35,8 +35,7 @@ body {
 .result {
   background-color: #fff8e9;
   width: 700px;
-  max-width: 90%;
-  min-height: 520px;
+  max-width: calc(100% - 32px);
   height: auto;
   border-radius: 20px;
   padding: 22px;
@@ -278,3 +277,141 @@ body {
   border-radius: 10px;
   text-align: left;
 }
+
+
+/* 今回追加する見た目：地図と探検ノート。元のCSSは上に残しています。 */
+[hidden] { display: none !important; }
+#place-map { width: 100%; height: 290px; border: 1px solid #b8c7b5; border-radius: 12px; margin: 12px 0; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .6; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #356b4c; outline-offset: 3px; }
+.notebook { border-top: 2px dashed #bdcdb6; margin-top: 20px; padding-top: 24px; text-align: left; }
+.notebook-label { color: #356b4c; font-size: 14px; font-weight: bold; }
+.notebook h2 { font-size: 24px; margin: 4px 0 12px; }
+.notebook p { line-height: 1.8; }
+.notebook button, #save-place, #open-want-list, #back-to-want-list, #back-to-darts { border: 0; border-radius: 10px; padding: 12px 18px; margin: 10px 0; background: #356b4c; color: white; }
+.notebook fieldset { border: 0; min-width: 0; }
+.notebook label { display: block; margin: 14px 0; font-weight: bold; }
+.notebook input, .notebook textarea { width: 100%; padding: 12px; border: 1px solid #b8c7b5; border-radius: 8px; background: #fff; margin-top: 5px; font-size: 16px; }
+.notebook textarea { resize: vertical; }
+#note-form { background: #edf4e8; padding: 16px; border-radius: 12px; margin: 16px 0 22px; }
+#notes-status { margin: 10px 0; color: #35583d; font-size: 14px; }
+.field-hint, .project-note { font-size: 14px; color: #53664c; }
+.project-note { max-width: 650px; padding: 18px; line-height: 1.8; }
+#photo-preview, .note-card img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; margin: 12px 0; }
+.quiz-form { margin: 15px 0; border-top: 1px solid #bdcdb6; padding-top: 14px; }
+summary { cursor: pointer; font-weight: bold; }
+.note-card { background: #fff; border: 1px solid #d9dfcd; border-radius: 12px; padding: 20px; margin: 14px 0; }
+.note-card p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.note-card time, .demo-label { display: block; color: #68745d; font-size: 14px; margin: 4px 0 10px; }
+.note-card details { background: #fff2c9; padding: 14px; border-radius: 8px; margin-top: 12px; }
+@media (max-width: 600px) { .header h1 { font-size: 28px; } .photo-grid { height: 180px; } .result { padding: 16px; } #note-form { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { .dart.flying { animation-duration: .01s; } }
+
+#official-link { display: inline-block; margin: .5rem; }
+#note-form #send-note { display: block; width: 100%; margin-top: 2rem; background: #225b40; color: white; }
+#add-quiz { background: #fff; color: #225b40; border: 1px solid #225b40; margin: .5rem 0; }
+.quiz-pair + .quiz-pair { border-top: 1px solid #adc3b6; padding-top: .5rem; }
+#my-note { border: 1px solid #adc3b6; margin: 1rem 0; padding: 1rem; border-radius: .75rem; }
+.note-photo-button { display: block; padding: 0; background: transparent; max-width: 100%; }
+#photo-dialog { max-width: min(90vw, 720px); border: 0; border-radius: 12px; }
+#photo-dialog::backdrop { background: #00170cbb; }
+#photo-dialog img { display: block; max-width: 100%; max-height: 75vh; object-fit: contain; }
+/* トップの条件カード、検索ボタン、一覧に同じコンテンツ幅を使う。 */
+#home {
+  width: min(700px, calc(100% - 32px));
+  margin-top: .75rem;
+}
+#home .filter-area, #home .button-area {
+  width: 100%;
+  max-width: none;
+}
+#home .filter-area { margin: 0; }
+#home .button-area {
+  display: grid;
+  gap: .65rem;
+  margin: .75rem 0 0;
+}
+#home .button-area button {
+  min-height: 56px;
+  padding: .8rem;
+  border: 1px solid #2c6046;
+  border-radius: 14px;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  font-weight: 700;
+}
+#browse-places { background: #fffaf0; color: #234936; }
+#catalog-status:empty { display: none; }
+
+.trip-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: .55rem;
+  margin: .75rem 0;
+}
+#home .trip-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.trip-actions button, #back-detail, #back-home {
+  min-width: 0;
+  min-height: 46px;
+  padding: .65rem .5rem;
+  border: 1px solid #aabcaa;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #234936;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.trip-actions #save-place { margin: 0; }
+.trip-actions #open-notebook { background: #356b4c; color: #fff; border-color: #356b4c; }
+.trip-actions button[aria-pressed="true"] { background: #224c37; color: #fff; border-color: #224c37; }
+.trip-storage-note {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto .9rem;
+  padding: .3rem .65rem;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #3c5342;
+  font-size: .8rem;
+}
+#list-items {
+  display: grid;
+  gap: .7rem;
+  padding: 0;
+  margin: .7rem 0;
+  list-style: none;
+}
+#list-items.catalog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#list-items li {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  text-align: left;
+  border: 1px solid #d1daca;
+  border-radius: 12px;
+  background: #fffefa;
+}
+#list-items button {
+  min-height: 44px;
+  padding: .6rem .75rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #234936;
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#list-items button:hover { background: #eaf1e7; }
+.list-conditions { padding: 0 .75rem .65rem; font-size: .83rem; color: #3c5342; }
+#list-items .list-empty { grid-column: 1 / -1; padding: 1rem; }
+#back-detail, #back-home { width: 100%; margin-top: .9rem; }
+.trip-actions button:hover, #back-detail:hover, #back-home:hover { box-shadow: inset 0 0 0 2px #567c63; }
+@media (max-width: 520px) {
+  #list-items.catalog-list { grid-template-columns: 1fr; }
+  #home .trip-actions button { font-size: .82rem; padding-inline: .3rem; }
+}
+#home .trip-actions { margin-top: 1rem; margin-bottom: 0; }

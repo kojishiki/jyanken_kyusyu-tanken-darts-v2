@@ -1,349 +1,201 @@
-const places = [
-  {  
-    name: "福岡 | 海の中道海浜公園",
-    mission: "お気に入りの景色を３つ見つけて撮影しよう！",
-    image: "images/uminonaka.jpg",
-    extras: ["images/uminonaka-flower.jpeg"],
-
-    //気分・同行条件の追加
-    moods: ["exciting", "moving", "active"],
-    kids: "ok",
-    kidNote: "",
-    pets: "unknown",
-    petNote: "ペット同伴の利用条件は未確認です"
-  },
-
-  {
-    name: "佐賀 | 吉野ヶ里歴史公園",
-    mission: "昔の暮らしを想像して、発見したことを一つ話そう！",
-    image: "images/yoshinogari.jpg",
-    extras: ["images/yoshinogari-flower.jpeg"],
-
-    //気分・同行条件の追加
-    moods: ["exciting", "learning"],
-    kids: "ok",
-    kidNote: "",
-    pets: "unknown",
-    petNote: "ペット同伴の利用条件は未確認です"
-  },
-
-  {
-    name: "大分 | くじゅう花公園",
-    mission: "好きな花を探して花の名前と花言葉を３つ覚えよう！",
-    image: "images/kuju.jpg",
-    extras: ["images/kuju-flower.jpeg"],
-
-    //気分・同行条件の追加
-    moods: ["moving", "active"],
-    kids: "ok",
-    kidNote: "",
-    pets: "unknown",
-    petNote: "ペット同伴の利用条件は未確認です"
-  }
-];
-
-const button = document.getElementById("draw");
+// 【学習A】fetch（フェッチ）で JSON のスポット一覧を読み込む。
+const byId = id => document.getElementById(id);
+const home = byId("home");
+const result = byId("result");
+const tripList = byId("trip-list");
 const dart = document.querySelector(".dart");
-const dartarea = document.querySelector(".dart-area");
-button.addEventListener("click", function() {
+const dartArea = document.querySelector(".dart-area");
+const lists = { want: "行きたいリスト", planned: "今日の行き先", visited: "行ったリスト", search: "条件に合う場所" };
+const labels = { ok: "OK", conditional: "条件付きOK", ng: "同伴不可", unknown: "要確認" };
+const storageKey = "tankenTrips";
+let places = [];
+let selectedPlace;
+let activeList = "";
+let pendingDraw;
 
+function readList(key) {
+  try { return JSON.parse(localStorage.getItem(key)); }
+  catch { return null; }
+}
 
-  // 結果が表示されているときは条件選択画面に戻る
-  if (!document.getElementById("result").hidden) {
-    document.getElementById("result").hidden = true;
-    document.getElementById("filter-area").hidden = false;
+// 【学習C】昔は場所名で保存。今は場所IDで管理し、旧リストも引き継ぐ。
+function trips() {
+  const saved = readList(storageKey);
+  if (Array.isArray(saved)) return saved;
+  const legacy = readList("wantToGo");
+  if (!Array.isArray(legacy)) return [];
+  return places.filter(place => legacy.includes(place.name))
+    .map(place => ({ id: place.id, state: "want" }));
+}
 
-    button.textContent = "🎯 ダーツを投げる！";
+async function loadPlaces() {
+  try {
+    const response = await fetch("./places.json");
+    if (!response.ok) throw new Error("スポット一覧を取得できませんでした。");
+    places = await response.json();
+    byId("draw").disabled = false;
+    byId("browse-places").disabled = false;
+    byId("catalog-status").textContent = "";
+    if (activeList) openList(activeList);
+  } catch {
+    byId("catalog-status").textContent = "スポット一覧を読み込めませんでした。ページを再読み込みしてください。";
+  }
+}
+loadPlaces();
+
+// 【学習B】filter（フィルター）で条件に合う候補だけを残す。
+// 子ども・ペットを両方選んだときは、両方を満たす場所だけが残る。
+function candidates() {
+  const mood = byId("mood").value;
+  const kids = byId("with-kids").checked;
+  const pets = byId("with-pets").checked;
+  const accepts = status => ["ok", "conditional"].includes(status);
+  return places.filter(place =>
+    !place.archived &&
+    (mood === "random" || place.moods.includes(mood)) &&
+    (!kids || accepts(place.kids)) &&
+    (!pets || accepts(place.pets)));
+}
+
+function showScreen(screen) {
+  home.hidden = screen !== home;
+  result.hidden = screen !== result;
+  tripList.hidden = screen !== tripList;
+  if (screen !== result) byId("notebook").hidden = true;
+  window.scrollTo(0, 0);
+}
+
+byId("draw").addEventListener("click", () => {
+  const matches = candidates();
+  if (!matches.length) {
+    byId("catalog-status").textContent = "条件に合う場所がありません。条件を変えてみてください。";
     return;
   }
-
-
-//ユーザーが選んだ条件を取得する
-const mood = document.getElementById("mood").value;
-const withKids = document.getElementById("with-kids").checked;
-const withPets = document.getElementById("with-pets").checked;
-
-
-// 条件に合う探検先だけを取り出す
-const candidates = places.filter(function(place) {
-  
-  const moodOK =
-  mood === "random" || place.moods.includes(mood);
-  
-  const kidsOK =
-  !withKids ||
-  place.kids === "ok" ||
-  place.kids === "conditional";
-  
-  const petsOK =
-  !withPets ||
-  place.pets === "ok" ||
-  place.pets === "conditional";
-  
-  return moodOK && kidsOK && petsOK;
-});
-// 条件に合う探検先だけを取り出す。ここまで
-
-
-  // 条件に合う探検先が0件なら抽選しない
-  if (candidates.length === 0) {
-    alert("条件に合う探検先がありません。条件を変更してね！");
-    return;
-  }
-
-  // 候補がある場合だけダーツを飛ばす 前回は上部ifの前にこのコード置いていたが条件分岐でダーツのアニメーションを防ぐ
-  document.getElementById("result").hidden = true;
-
-  // 条件選択エリアを隠す
-  document.getElementById("filter-area").hidden = true;
-  //
-  
-  dartarea.hidden = false;
+  byId("catalog-status").textContent = "";
+  pendingDraw = matches[Math.floor(Math.random() * matches.length)];
+  activeList = "";
+  showScreen(dartArea);
+  dartArea.hidden = false;
   dart.classList.add("flying");
-  button.disabled = true;
-  button.textContent = "🎯 探検先を探しています...";
-
-
-  // 条件に合う探検先からランダムで1か所選ぶ
-  const random = Math.random() * candidates.length;
-  const number = Math.floor(random);
-  const selectedPlace = candidates[number];
-
-  // 選ばれた観光地の詳細情報を表示する
-  showPlaceDetail(selectedPlace);
-
-// ダーツから開いた場合は、行きたいリストへの戻るボタンを隠す
-document.getElementById("back-to-want-list").hidden = true;
-
-
 });
-
-
-// ダーツのアニメーションが終わったときの処理
-dart.addEventListener("animationend", function() {
-
+dart.addEventListener("animationend", () => {
+  if (!pendingDraw) return;
   dart.classList.remove("flying");
-  dartarea.hidden = true;
-
-  // 結果を表示する
-  document.getElementById("result").hidden = false;
-
-  // ダーツボタンを再び使えるようにする
-  button.disabled = false;
-  button.textContent = "🎯 別の探検先を探す！";
-
+  dartArea.hidden = true;
+  showPlaceDetail(pendingDraw);
+  pendingDraw = null;
 });
 
-
-
-
-
-// 行きたい場所リストを画面に表示する
-function showWantToGoList() {
-
-  // 保存済みの場所を取得する
-  const savedPlaces = JSON.parse(localStorage.getItem("wantToGo")) || [];
-
-  // HTMLのリストを取得する
-  const list = document.getElementById("want-to-go-list");
-
-  // 一度リストの中身を空にする
-  list.innerHTML = "";
-
-  // 保存した場所を1件ずつ表示する
-  savedPlaces.forEach(function(placeName) {
-
+function openList(key) {
+  activeList = key;
+  byId("list-title").textContent = lists[key];
+  const entries = key === "search" ? candidates().map(place => place.id)
+    : trips().filter(trip => trip.state === key).map(trip => trip.id).reverse();
+  const list = byId("list-items");
+  list.replaceChildren();
+  list.classList.toggle("catalog-list", key === "search");
+  for (const id of entries) {
+    const place = places.find(item => item.id === id);
+    if (!place) continue;
     const li = document.createElement("li");
-   
-// 観光地の詳細を開くボタンを作る
-const placeButton = document.createElement("button");
-
-placeButton.type = "button";
-placeButton.textContent = "📍 " + placeName;
-
-// ボタンが押されたときの処理
-
-placeButton.addEventListener("click", function() {
-
-  // 保存した名前と一致する観光地を探す
-  const selectedPlace = places.find(function(place) {
-    return place.name === placeName;
-  });
-
-  // 観光地が見つかった場合
-  if (selectedPlace) {
-
-    // 共通関数を呼び出す
-    showPlaceDetail(selectedPlace);
-
-    // 行きたいリストを隠す
-    wantToGoArea.hidden = true;
-
-    // 詳細画面を表示する
-    document.getElementById("result").hidden = false;
-
-// 行きたいリストへの戻るボタンを表示
-document.getElementById("back-to-want-list").hidden = false;
-
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = place.name;
+    button.addEventListener("click", () => showPlaceDetail(place));
+    li.append(button);
+    if (key === "search") {
+      const conditions = document.createElement("span");
+      conditions.className = "list-conditions";
+      conditions.textContent = "子ども " + labels[place.kids] + " ／ " + (place.petAccess ?? ("ペット " + labels[place.pets]));
+      li.append(conditions);
+    }
+    list.append(li);
   }
-
-});
-
-// リストの中にボタンを追加
-li.appendChild(placeButton);
-
-    list.appendChild(li);
-
-  });
+  if (!list.children.length) {
+    const empty = document.createElement("li");
+    empty.className = "list-empty";
+    empty.textContent = key === "search" ? "条件に合う場所がありません。" : "まだ場所が登録されていません。";
+    list.append(empty);
+  }
+  showScreen(tripList);
 }
-
-// ページを開いたときにリストを表示する
-showWantToGoList();
-
-
-// 行きたいリストの画面切り替え
-const openWantListButton = document.getElementById("open-want-list");
-const backToDartsButton = document.getElementById("back-to-darts");
-const wantToGoArea = document.getElementById("want-to-go-area");
-
-// 行きたいリストを開く
-openWantListButton.addEventListener("click", function() {
-
-  // ダーツ画面の各エリアを隠す
-  document.querySelector(".header").hidden = true;
-  document.getElementById("result").hidden = true;
-  document.getElementById("filter-area").hidden = true;
-  document.querySelector(".button-area").hidden = true;
-
-  // リストを開くボタンを隠す
-  openWantListButton.hidden = true;
-
-  // ダーツの画像エリアを隠す
-  dartarea.hidden = true;
-
-  // 行きたいリストを表示する
-  wantToGoArea.hidden = false;
-  showWantToGoList();
-
+document.querySelectorAll("[data-list]").forEach(button => {
+  button.addEventListener("click", () => openList(button.dataset.list));
 });
-
-
-// ダーツ画面に戻る
-backToDartsButton.addEventListener("click", function() {
-
-  // 行きたいリストを隠す
-  wantToGoArea.hidden = true;
-
-  // ダーツ画面を表示する
-  document.querySelector(".header").hidden = false;
-  document.querySelector(".button-area").hidden = false;
-  openWantListButton.hidden = false;
-
-  // 条件選択画面に戻す
-  document.getElementById("filter-area").hidden = false;
-  document.getElementById("result").hidden = true;
-
-  // ダーツの画像エリアを隠した状態に戻す
-  dartarea.hidden = true;
-
-  // ダーツボタンの文字を戻す
-  button.textContent = "🎯 ダーツを投げる！";
-
+byId("browse-places").addEventListener("click", () => openList("search"));
+byId("back-home").addEventListener("click", () => {
+  activeList = "";
+  showScreen(home);
+  byId("draw").focus({ preventScroll: true });
 });
+byId("back-detail").addEventListener("click", () => activeList ? openList(activeList) : showScreen(home));
 
-
-
-
-// 行きたい場所を保存するボタンを取得
-const savePlaceButton = document.getElementById("save-place");
-
-// 保存ボタンが押されたときの処理
-savePlaceButton.addEventListener("click", function() {
-
-  // 表示中の観光地の名前を取得
-  const placeName = document.getElementById("place").textContent;
-
-  // 保存済みの場所を取得
-  const savedPlaces = JSON.parse(localStorage.getItem("wantToGo")) || [];
-
-  // まだ保存されていない場合
-  if (!savedPlaces.includes(placeName)) {
-
-    // リストに追加
-    savedPlaces.push(placeName);
-
-    // ブラウザに保存
-    localStorage.setItem("wantToGo", JSON.stringify(savedPlaces));
-
-    // 行きたいリストを更新
-    showWantToGoList();
-
-    alert(placeName + " を行きたい場所に追加したよ！");
-
-  } else {
-
-    alert("この場所はすでに登録されているよ！");
-
+// 【学習C】setItem（セット・アイテム）で自分用の状態を端末に保存。
+// 同じ場所は一つの状態に所属。押し直すと解除できる。
+function setTrip(id, state, toggle = true) {
+  const saved = trips();
+  const previous = saved.find(trip => trip.id === id);
+  if (!toggle && previous?.state === state) return;
+  const next = saved.filter(trip => trip.id !== id);
+  if (!toggle || previous?.state !== state) next.push({ id, state });
+  let message = previous?.state === state ? "リストから外しました。" : lists[state] + "に保存しました。";
+  try { localStorage.setItem(storageKey, JSON.stringify(next)); }
+  catch { message = "このブラウザにリストを保存できませんでした。"; }
+  if (selectedPlace?.id === id) {
+    byId("trip-status").textContent = message;
+    updateTripButtons(id);
   }
+}
+const actions = { "save-place": "want", "save-plan": "planned", "save-visit": "visited" };
+for (const [button, state] of Object.entries(actions)) {
+  byId(button).addEventListener("click", () => setTrip(selectedPlace.id, state));
+}
+function updateTripButtons(id) {
+  const state = trips().find(trip => trip.id === id)?.state;
+  for (const [button, value] of Object.entries(actions)) {
+    byId(button).setAttribute("aria-pressed", String(value === state));
+  }
+}
+window.addEventListener("tanken-note-saved", event => setTrip(event.detail.id, "visited", false));
 
-});
-
-// 観光地の詳細情報を表示する共通関数
 function showPlaceDetail(place) {
-
-  // 観光地の名前とミッション
-  document.getElementById("place").textContent = place.name;
-  document.getElementById("mission").textContent = place.mission;
-
-  // 同行条件の表示用ラベル
-  const statusLabels = {
-    ok: "同伴OK",
-    ng: "同伴NG",
-    conditional: "条件付きOK",
-    unknown: "要確認"
-  };
-
-  // 子ども・ペットの情報
-  document.getElementById("kids-info").textContent =
-    "👨‍👩‍👧 子ども連れ：" + statusLabels[place.kids];
-
-  document.getElementById("kids-note").textContent = place.kidNote;
-
-  document.getElementById("pets-info").textContent =
-    "🐶 ペット連れ：" + statusLabels[place.pets];
-
-  document.getElementById("pets-note").textContent = place.petNote;
-
-  // 写真
-  document.getElementById("photo").src = place.image;
-  document.getElementById("photo2").src = place.extras[0];
-
-  // Googleマップ
-  const maplink = document.getElementById("map-link");
-
-  maplink.href =
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(place.name);
-
-  maplink.hidden = false;
+  selectedPlace = place;
+  const name = place.name.split(" | ")[1];
+  byId("place").textContent = place.name;
+  byId("mission").textContent = place.mission;
+  byId("kids-info").textContent = "子ども連れ：" + labels[place.kids];
+  byId("kids-note").textContent = place.kidNote;
+  byId("pets-info").textContent = place.petAccess ?? ("ペット連れ：" + labels[place.pets]);
+  byId("pets-note").textContent = place.petNote;
+  const source = byId("official-link");
+  source.href = place.source;
+  source.textContent = place.sourceLabel ?? "公式の利用案内を見る";
+  const petSource = byId("pet-source");
+  petSource.hidden = !place.petSource;
+  if (place.petSource) petSource.href = place.petSource;
+  else petSource.removeAttribute("href");
+  const query = encodeURIComponent(name);
+  byId("place-map").src = "https://maps.google.com/maps?q=" + query + "&output=embed";
+  byId("map-link").href = "https://www.google.com/maps/search/?api=1&query=" + query;
+  byId("map-link").hidden = false;
+  const photos = [place.image, place.extras?.[0]];
+  ["photo", "photo2"].forEach((id, index) => {
+    const image = byId(id);
+    image.hidden = !photos[index];
+    if (photos[index]) image.src = photos[index];
+    else image.removeAttribute("src");
+  });
+  document.querySelector(".photo-grid").hidden = !photos.some(Boolean);
+  byId("trip-status").textContent = "";
+  updateTripButtons(place.id);
+  byId("notebook").hidden = true;
+  window.currentTankenPlace = { id: place.id, name: place.name };
+  // 【学習D】同名のイベントを notes.js が受け取る。場所IDは既存の投稿と共通。
+  window.dispatchEvent(new CustomEvent("tanken-place", { detail: window.currentTankenPlace }));
+  showScreen(result);
 }
-
-// 行きたいリストに戻るボタンを取得
-const backToWantListButton = document.getElementById("back-to-want-list");
-
-// 戻るボタンを押したときの処理
-backToWantListButton.addEventListener("click", function() {
-
-  // 観光地の詳細画面を隠す
-  document.getElementById("result").hidden = true;
-
-  // 戻るボタンを隠す
-  backToWantListButton.hidden = true;
-
-  // 行きたいリストを表示する
-  wantToGoArea.hidden = false;
-
-  // 保存済みの場所を一覧に表示する
-  showWantToGoList();
-
+byId("open-notebook").addEventListener("click", () => {
+  byId("notebook").hidden = false;
+  byId("notes-title").scrollIntoView({ block: "start" });
+  window.dispatchEvent(new Event("tanken-notebook-open"));
 });
