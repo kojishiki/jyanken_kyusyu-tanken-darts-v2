@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>九州たんけんダーツ｜みんなの探検ノート</title>
+
+  <!-- CSSを読み込む -->
+  <link rel="stylesheet" href="style.css">
+  <!-- 【天気追加 W01】元のCSSを残し、天気専用の見た目を追加する。 -->
+  <link rel="stylesheet" href="weather.css">
+</head>
+
+<body>
+  <div class="header">
+    <h1>九州たんけんダーツ</h1>
+    <p>子どもと、ペットと、ひとりでも。九州で次の休日を探そう。</p>
+  </div>
+  
+  <!-- ここから新しく追加 -->
+  <div class="dart-area" hidden>
+  <img class="dart" src="images/dart.png" alt="ダーツ">
+  </div>
+  <!-- ここまで -->
+
+  <div class="result" id="result" hidden>
+    <h2 id="place"></h2>
+
+    <div class="photo-grid">
+      <img id="photo" alt="探検先のメイン写真">
+      <img id="photo2" alt="見どころの写真">
+    </div>
+
+    <p>今回のチャレンジ</p>
+    <h3 id="mission"></h3>
+    
+    <!-- 子ども・ペット同伴情報 -->
+     <div class="companion-info">
+      <p id="kids-info"></p>
+      <p id="kids-note"></p>
+      <p id="pets-info"></p>
+      <p id="pets-note"></p>
+    </div>
+    <!-- ここまで -->
+    
+    <!-- 【天気追加 W02 ここから】weather.jsがこの欄へ天気を表示する。 -->
+    <section id="weather-panel" class="weather-panel" aria-labelledby="weather-title" hidden>
+      <div class="weather-heading">
+        <div><p class="weather-eyebrow">行く前に、空もチェック</p><h2 id="weather-title">行き先のお天気</h2></div>
+        <button id="weather-motion" class="weather-quiet" type="button" aria-pressed="false">動きを停止</button>
+      </div>
+      <p id="weather-area" class="weather-area"></p>
+      <p id="weather-status" role="status" aria-live="polite"></p>
+      <div class="weather-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+      <button id="weather-retry" class="weather-retry" type="button" hidden>天気をもう一度読み込む</button>
+      <div id="weather-content" hidden>
+        <div id="weather-current" class="weather-current"></div>
+        <section id="weather-forecast-section" aria-labelledby="weather-forecast-title">
+          <h3 id="weather-forecast-title">今から約５日分の予報</h3>
+          <p class="weather-hint">日付を押すと、その日の３時間ごとの予報が見られます。</p>
+          <div id="weather-days" class="weather-days" role="group" aria-label="予報の日付を選ぶ"></div>
+          <h3 id="weather-hours-title"></h3>
+          <ul id="weather-hours" class="weather-hours" tabindex="0" aria-labelledby="weather-hours-title"></ul>
+          <p class="weather-hint">横にスクロールできます。日付下の気温は取得した予報時刻の範囲で、一日の最高・最低気温ではありません。初日と最終日は一部の時間帯のみです。</p>
+        </section>
+        <p id="weather-forecast-empty" class="weather-hint" hidden>表示できる今後の予報がありません。</p>
+        <footer class="weather-footer">
+          <span id="weather-updated"></span>
+          <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">天気データ：OpenWeather</a>
+          <a id="weather-location-source" target="_blank" rel="noopener noreferrer" hidden></a>
+          <span>予報は施設周辺の参考情報です。</span>
+        </footer>
+      </div>
+    </section>
+    <!-- 【天気追加 W02 ここまで】 -->
+
+    <a id="map-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+      📍 Googleマップで場所を見る
+    
+    </a>
+    <!-- 追加①：選んだ場所を地図でも見る。地図サービスの完成済み部品です。 -->
+    <iframe id="place-map" title="探検先の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    <a id="official-link" target="_blank" rel="noopener noreferrer">公式の利用案内を見る</a>
+    <a id="pet-source" target="_blank" rel="noopener noreferrer" hidden>ペット同伴条件の出典を見る</a>
+    <div class="trip-actions" aria-label="この場所を記録する">
+      <button id="save-place" type="button" aria-pressed="false">今度行きたい</button>
+      <button id="save-plan" type="button" aria-pressed="false">今日はここに行く</button>
+      <button id="save-visit" type="button" aria-pressed="false">行った！</button>
+      <button id="open-notebook" type="button">この場所の探検ノートを見る</button>
+    </div>
+    <p id="trip-status" role="status"></p>
+
+    <!-- 追加②：この場所にひも付くコメント・写真・発見クイズ -->
+    <section id="notebook" class="notebook" aria-labelledby="notes-title" hidden>
+      <p class="notebook-label">みんなで残す、探検のつづき</p>
+      <h2 id="notes-title">この場所の探検ノート</h2>
+      <p>行った感想、見つけたもの。次に行く人へ、ひとこと残そう。</p>
+      <!-- 【学習B2】このボタンの id と notes.js の接続処理が対応する。 -->
+      <button id="connect-notes" type="button" hidden>もう一度読み込む</button>
+      <p id="notes-status" role="status" aria-live="polite"></p>
+      <section id="my-note" hidden aria-label="自分の探検ノート"></section>
+      <h3>みんなが見つけたもの</h3>
+      <div id="notes-list" aria-live="polite"></div>
+      <h3>探検ノートを書く</h3>
+      <!-- 【学習C2】投稿フォーム。notes.js が送信を受け取り、note-name と note-text から入力を読む。 -->
+      <form id="note-form">
+        <fieldset id="note-fields" disabled>
+          <label>ニックネーム<input id="note-name" required maxlength="20" placeholder="例：たんけん隊長"></label>
+          <label>行った日の感想・発見<textarea id="note-text" required maxlength="280" rows="3" placeholder="ここで何を見つけた？"></textarea></label>
+          <label>写真1枚（任意）<input id="note-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <img id="photo-preview" alt="選んだ写真のプレビュー" hidden>
+          <button id="clear-photo" type="button" hidden>写真を外す</button>
+          <div class="quiz-form">
+            <h3>発見をクイズにする（任意）</h3>
+            <div id="quiz-fields">
+              <div class="quiz-pair"><label>問題<input name="question" maxlength="100"></label>
+              <label>答え<input name="answer" maxlength="100"></label></div>
+              <div class="quiz-pair" hidden><label>問題<input name="question" maxlength="100"></label>
+              <label>答え<input name="answer" maxlength="100"></label></div>
+              <div class="quiz-pair" hidden><label>問題<input name="question" maxlength="100"></label>
+              <label>答え<input name="answer" maxlength="100"></label></div>
+            </div>
+            <button id="add-quiz" type="button">＋ クイズを追加</button>
+          </div>
+          <button id="send-note" type="submit">探検ノートを残す</button>
+        </fieldset>
+      </form>
+    </section>
+    <button id="back-detail" type="button">← 戻る</button>
+  </div>
+
+<main id="home">
+<!-- 探検条件の選択 -->
+<div class="filter-area" id="filter-area">
+  <h2 id="mood-title">どんな気分で出かける？</h2>
+
+  <select id="mood" aria-labelledby="mood-title">
+    <option value="random">気分は指定しない</option>
+    <option value="exciting">ワクワク・楽しみたい</option>
+    <option value="moving">感動・癒やされたい</option>
+    <option value="active">体を動かしたい</option>
+    <option value="learning">歴史・文化を学びたい</option>
+  </select>
+
+  <h2>誰と行く？</h2>
+
+  <label>
+    <input type="checkbox" id="with-kids">
+    子ども連れ
+  </label>
+
+  <label>
+    <input type="checkbox" id="with-pets">
+    ペット連れ
+  </label>
+</div>
+
+
+  <div class="button-area">
+    <button id="draw" type="button" disabled>🎯 ダーツを投げる</button>
+    <button id="browse-places" type="button" disabled>条件に合う場所を見る</button>
+    <p id="catalog-status" role="status">スポットを読み込んでいます…</p>
+  </div>
+<nav class="trip-actions" aria-label="自分のリスト">
+  <button type="button" data-list="want">行きたいリスト</button>
+  <button type="button" data-list="planned">今日の行き先</button>
+  <button type="button" data-list="visited">行ったリスト</button>
+</nav>
+</main>
+
+<section class="result" id="trip-list" hidden>
+  <h2 id="list-title"></h2>
+  <ul id="list-items"></ul>
+  <button id="back-home" type="button">← トップへ</button>
+</section>
+
+<dialog id="photo-dialog">
+  <form method="dialog"><button>閉じる</button></form>
+  <img alt="探検ノートの拡大写真">
+</dialog>
+
+  <!-- 元のダーツ処理と、今回追加した投稿処理は別のファイルです。 -->
+  <!-- 【天気追加 W00】授業と同じAxiosを読み込む。同梱版なのでCDN接続は不要。 -->
+  <script src="vendor/axios.min.js"></script>
+  <script src="script.js"></script>
+  <!-- 【学習B2】module（モジュール）として読み込むと、notes.js から firebase-config.js などを import できる。 -->
+  <script type="module" src="notes.js"></script>
+  <!-- 【天気追加 W03】既存の場所決定イベントを天気用JSでも受け取る。 -->
+  <script type="module" src="weather.js"></script>
+
+</body>
+</html>
+
