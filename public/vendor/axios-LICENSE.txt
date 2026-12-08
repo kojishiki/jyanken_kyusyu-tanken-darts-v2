@@ -5,3 +5,30 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+【学習メモ】AxiosのMITライセンスの読み方
+
+■ この文書の役割
+MITライセンスは、Axios本体とAxiosに付属する説明文書の利用条件です。
+原文の「the Software」は、Axios本体と付属文書を指します。
+
+■ Copyright（コピーライト）
+Axiosの著作権者が、Matt Zabriskieと共同開発者であることを示します。
+「2014-present」は「2014年から現在まで」という意味です。
+
+■ Permission is hereby granted
+（パーミッション・イズ・ヒアバイ・グランテッド）
+Axiosを無料で使うこと、コピーすること、改造すること、
+公開・配布・販売することを許可しています。
+
+■ The above copyright notice and this permission notice shall be included
+（著作権表示と許可文を含める）
+Axios本体のすべて、または実質的な部分をコピーする場合は、
+著作権表示とライセンスの許可文を、コピーにも残します。
+
+■ THE SOFTWARE IS PROVIDED "AS IS"
+（アズ・イズ＝現状のまま）
+作者は、Axiosが特定の用途に適していることや、
+期待どおりに動作することを保証しないと記載しています。
+続く文章では、Axiosの利用で生じた損害などについて、
+作者や著作権者は責任を負わないと記載しています。
