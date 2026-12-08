@@ -65,19 +65,19 @@ async function obtain(location, apiKey, fetcher) {
 }
 
 // 【W24】画面の /api/weather?place=uminonakamichi がここに届く。
-export async function handleWeather(request, env, locations, fetcher = fetch) {
+export async function handleWeather(request, env, locations, fetcher = fetch, { allowedOrigin, sharePending = true } = {}) {
   const url = new URL(request.url);
   if (request.method !== "GET") return json({ error: "GETでアクセスしてください。" }, 405);
   const origin = request.headers.get("Origin");
-  if (origin && origin !== url.origin) return json({ error: "このサイトから利用してください。" }, 403);
+  if (origin && origin !== url.origin && origin !== allowedOrigin) return json({ error: "このサイトから利用してください。" }, 403);
   const id = url.searchParams.get("place");
   if (!id || !Object.hasOwn(locations, id)) return json({ error: "この場所の天気の位置情報がありません。" }, 404);
   if (!env.OPENWEATHER_API_KEY || env.OPENWEATHER_API_KEY === "YOUR_OPENWEATHER_API_KEY") {
-    return json({ error: "天気のAPIキーが未設定です。完成版フォルダの「最初に読む」を確認してください。", code: "KEY_NOT_CONFIGURED" }, 503);
+    return json({ error: "天気のAPIキーが未設定です。", code: "KEY_NOT_CONFIGURED" }, 503);
   }
   const saved = cache.get(id);
   if (saved && Date.now() - saved.time < TEN_MINUTES) return json(saved.value);
-  if (pending.has(id)) {
+  if (sharePending && pending.has(id)) {
     try { return json(await pending.get(id)); }
     catch { return json({ error: "天気を取得できませんでした。少し待って、もう一度お試しください。" }, 502); }
   }
@@ -85,7 +85,7 @@ export async function handleWeather(request, env, locations, fetcher = fetch) {
   if (requestTimes.length >= 20) return json({ error: "天気の読み込みが集中しています。１分ほど待ってお試しください。" }, 429);
   requestTimes.push(Date.now());
   const job = obtain(locations[id], env.OPENWEATHER_API_KEY, fetcher);
-  pending.set(id, job);
+  if (sharePending) pending.set(id, job);
   try {
     const value = await job;
     // 片方失敗時の再試行を妨げないよう、完全取得のみ10分保存。
@@ -96,5 +96,5 @@ export async function handleWeather(request, env, locations, fetcher = fetch) {
       ? "OpenWeatherのキーを確認してください。新しいキーは有効になるまで時間がかかる場合があります。"
       : "天気を取得できませんでした。通信状況を確認して、もう一度お試しください。";
     return json({ error: message }, 502);
-  } finally { pending.delete(id); }
+  } finally { if (sharePending) pending.delete(id); }
 }
