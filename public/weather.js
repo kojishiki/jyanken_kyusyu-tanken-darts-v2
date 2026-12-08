@@ -1,6 +1,9 @@
 // 【天気追加 W10】このファイルは全て新規。秘密のAPIキーは入れない。
 import { dateKey, clock, dateLabel, groupForecast, weatherSymbol } from "./weather-model.js";
 
+// Cloudflare Workersの公開URLを設定する。ローカル版は同じサーバーに接続する。
+const publicWeatherOrigin = "";
+
 const el = id => document.getElementById(id);
 let selectedId = "";
 let controller;
@@ -36,10 +39,10 @@ function loadWeather(id) {
   el("weather-retry").hidden = true;
   el("weather-area").textContent = "";
 
-  // 【天気追加 W17】GitHub Pagesには天気取得用サーバーがない。
-  // 公開版ではAPIを呼ばず案内を表示し、発表時はMacで実際の天気を見せる。
-  if (window.location.hostname.endsWith(".github.io")) {
-    el("weather-status").textContent = "この公開版では天気予報を表示していません。発表用のローカル版では、行き先の現在の天気と予報を確認できます。";
+  // 【W17】GitHub PagesからはCloudflare Workersへ問い合わせる。
+  const isGitHubPages = window.location.hostname.endsWith(".github.io");
+  if (isGitHubPages && !publicWeatherOrigin) {
+    el("weather-status").textContent = "公開版の天気サービスは準備中です。";
     section.setAttribute("aria-busy", "false");
     section.classList.remove("weather-loading");
     return;
@@ -66,12 +69,13 @@ function loadWeather(id) {
 
   // 【W12-A】授業の「const url」「axios.get」「then/catch/finally」と同じ流れ。
   // ここにはAPIキーを書かない。自分のサーバーへ場所IDだけを送る。
-  const url = "/api/weather?place=" + encodeURIComponent(id);
+  const origin = isGitHubPages ? publicWeatherOrigin : "";
+  const url = origin + "/api/weather?place=" + encodeURIComponent(id);
   axios
     .get(url, { signal: controller.signal, timeout: 20000 })
     .then(function (response) {
       if (!(response.headers["content-type"] || "").includes("application/json")) {
-        throw new Error("天気サーバーに接続できません。Live Serverではなくnpm startで開いてください。");
+        throw new Error("天気サーバーに接続できません。しばらくしてからお試しください。");
       }
       const data = response.data; // 授業のresponseの中に、サーバーから返ったデータがある。
       if (!data || !Array.isArray(data.forecast)) throw new Error("天気データの形式を確認してください。");
@@ -83,7 +87,7 @@ function loadWeather(id) {
       if (axios.isCancel(error) || run !== serial) return;
       let message = error.response?.data?.error;
       if (!message && error.response && !(error.response.headers["content-type"] || "").includes("application/json")) {
-        message = "天気サーバーに接続できません。Live Serverではなくnpm startで開いてください。";
+        message = "天気サーバーに接続できません。しばらくしてからお試しください。";
       }
       el("weather-status").textContent = message || error.message || "通信できませんでした。もう一度お試しください。";
       el("weather-status").classList.add("weather-error");
