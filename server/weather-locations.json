@@ -1,0 +1,283 @@
+{
+  "uminonakamichi": {
+    "label": "海の中道海浜公園",
+    "lat": 33.664476,
+    "lon": 130.365643,
+    "source": "https://www.openstreetmap.org/node/1423756156",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "nokonoshima": {
+    "label": "のこのしまアイランドパーク",
+    "lat": 33.632521,
+    "lon": 130.30108,
+    "source": "https://www.openstreetmap.org/way/705639494",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "farm-itoshima": {
+    "label": "ファームリゾート糸島",
+    "lat": 33.588632,
+    "lon": 130.14694,
+    "source": "https://www.openstreetmap.org/way/998958495",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "ohori": {
+    "label": "大濠公園",
+    "lat": 33.586121,
+    "lon": 130.376361,
+    "source": "https://www.openstreetmap.org/way/23344558",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "chikugo-park": {
+    "label": "筑後広域公園",
+    "lat": 33.175215,
+    "lon": 130.488587,
+    "source": "https://www.openstreetmap.org/relation/15504637",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "yoshinogari": {
+    "label": "吉野ヶ里歴史公園",
+    "lat": 33.327092,
+    "lon": 130.384264,
+    "source": "https://www.openstreetmap.org/relation/18919143",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "yoshino-berry": {
+    "label": "吉野ベリー観光農園 ドッグランパーク",
+    "lat": 33.3354056,
+    "lon": 130.3949864,
+    "source": "https://www.asobo-saga.jp/articles/detail/e8eeb9e7-fa5b-4381-a77f-2a7236479bcd",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "marchen-mura": {
+    "label": "森とリスの遊園地 メルヘン村",
+    "lat": 33.1299268,
+    "lon": 129.9763923,
+    "source": "https://www.asobo-saga.jp/articles/detail/e8eeb9e7-fa5b-4381-a77f-2a7236479bcd",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "cafe-fukusia": {
+    "label": "カフェフクシア",
+    "lat": 33.3020383,
+    "lon": 130.2767233,
+    "source": "https://www.asobo-saga.jp/articles/detail/e8eeb9e7-fa5b-4381-a77f-2a7236479bcd",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "mcafe-m3": {
+    "label": "Mcafe＆M3",
+    "lat": 33.446439,
+    "lon": 130.3151832,
+    "source": "https://www.asobo-saga.jp/articles/detail/e8eeb9e7-fa5b-4381-a77f-2a7236479bcd",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "huis-ten-bosch": {
+    "label": "ハウステンボス",
+    "lat": 33.086204,
+    "lon": 129.788315,
+    "source": "https://www.openstreetmap.org/way/552135649",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "inasayama": {
+    "label": "稲佐山公園",
+    "lat": 32.756317,
+    "lon": 129.847698,
+    "source": "https://www.openstreetmap.org/way/469891509",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "eboshi": {
+    "label": "えぼしスポーツの里",
+    "lat": 33.1813913,
+    "lon": 129.765985,
+    "source": "https://www.city.sasebo.lg.jp/benrimap/shisetsu/kanko/301.html",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "obama-footbath": {
+    "label": "小浜温泉足湯 ほっとふっと105",
+    "lat": 32.727229,
+    "lon": 130.205233,
+    "source": "https://www.openstreetmap.org/way/529325432",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "kujukushima-cruise": {
+    "label": "九十九島遊覧船 パールクィーン",
+    "lat": 33.162455,
+    "lon": 129.678941,
+    "source": "https://www.openstreetmap.org/node/3023900936",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "aso-cuddly": {
+    "label": "阿蘇カドリー・ドミニオン",
+    "lat": 32.931749,
+    "lon": 131.067015,
+    "source": "https://www.openstreetmap.org/way/415203822",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "asobo-kugino": {
+    "label": "道の駅 あそ望の郷くぎの",
+    "lat": 32.818463,
+    "lon": 131.041157,
+    "source": "https://www.openstreetmap.org/node/3967472660",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "senomoto": {
+    "label": "瀬の本レストハウス",
+    "lat": 33.0708323,
+    "lon": 131.1853629,
+    "source": "https://rest.senomoto.com/access/",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "daikanbo": {
+    "label": "大観峰",
+    "lat": 32.995661,
+    "lon": 131.067095,
+    "source": "https://www.openstreetmap.org/way/477419441",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "nabegataki": {
+    "label": "鍋ヶ滝",
+    "lat": 33.137686,
+    "lon": 131.035323,
+    "source": "https://www.openstreetmap.org/node/744763045",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "kuju": {
+    "label": "くじゅう花公園",
+    "lat": 33.047202,
+    "lon": 131.244903,
+    "source": "https://www.openstreetmap.org/way/485450794",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "oga-farm": {
+    "label": "おおがファーム",
+    "lat": 33.3560376,
+    "lon": 131.5961393,
+    "source": "https://hijinavi.com/spots/detail/57",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "inazumi-cave": {
+    "label": "稲積水中鍾乳洞",
+    "lat": 32.900632,
+    "lon": 131.543809,
+    "source": "https://www.openstreetmap.org/node/5700419528",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "forest-beppu": {
+    "label": "フォレストアドベンチャー・別府",
+    "lat": 33.2660493,
+    "lon": 131.4501714,
+    "source": "https://beppu-tourism.com/spot/fuoresutoadobencha-beppu/",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "cafe-hal": {
+    "label": "CAFE HAL",
+    "lat": 33.3955823,
+    "lon": 131.5462576,
+    "source": "https://kosodatenotane.jp/spots/detail/5300eac4-fb06-4c51-9846-14957fad837b",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "hokedake": {
+    "label": "法華嶽公園",
+    "lat": 32.041487,
+    "lon": 131.253788,
+    "source": "https://www.kanko-miyazaki.jp/spot/1118",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "ikoma": {
+    "label": "花の駅 生駒高原",
+    "lat": 31.97849,
+    "lon": 130.904325,
+    "source": "https://www.openstreetmap.org/node/13851754901",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "calme": {
+    "label": "ドッグラン＆カフェ CALME",
+    "lat": 32.2286894,
+    "lon": 131.5296354,
+    "source": "https://calme-pet.com/",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "dog-garden": {
+    "label": "DOG GARDEN（宮崎市塩路）",
+    "lat": 31.975245,
+    "lon": 131.466286,
+    "source": "https://www.openstreetmap.org/node/7619182779",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07",
+    "approximate": true
+  },
+  "aoshima-beach": {
+    "label": "AOSHIMA BEACH PARK",
+    "lat": 31.802978,
+    "lon": 131.470045,
+    "source": "https://www.miyazaki-city.tourism.or.jp/spot/10073",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "garden-sora": {
+    "label": "農園ガーデン空",
+    "lat": 32.0443065,
+    "lon": 130.2274077,
+    "source": "https://gardensora.com/faq/",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  },
+  "kanoya-rose": {
+    "label": "かのやばら園",
+    "lat": 31.343605,
+    "lon": 130.817176,
+    "source": "https://www.openstreetmap.org/way/1485631144",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "mijicafe": {
+    "label": "mijicafe",
+    "lat": 31.726545,
+    "lon": 130.727462,
+    "source": "https://www.openstreetmap.org/way/1411750243",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "sakurajima-ferry": {
+    "label": "桜島フェリー（航路周辺）",
+    "lat": 31.592191,
+    "lon": 130.599767,
+    "source": "https://www.openstreetmap.org/node/478944767",
+    "sourceLabel": "© OpenStreetMap contributors (ODbL)",
+    "checkedOn": "2026-12-07"
+  },
+  "happy-point": {
+    "label": "ハッピーポイント",
+    "lat": 31.4366178,
+    "lon": 130.5191923,
+    "source": "https://www.kagoshima-kankou.com/guide/60029",
+    "sourceLabel": "施設・自治体・公式観光案内に掲載された位置",
+    "checkedOn": "2026-12-07"
+  }
+}

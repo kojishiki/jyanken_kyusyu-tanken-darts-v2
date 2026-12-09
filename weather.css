@@ -1,0 +1,29 @@
+/* 【前回から追加 W05】天気カードの余白・色・気温の文字を整える。 */
+.current-weather {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #bddedc;
+  border-radius: 14px;
+  background: #eff9f7;
+  color: #173f42;
+  text-align: left;
+}
+
+.current-weather h3,
+.current-weather p {
+  margin: 0 0 0.3rem;
+}
+
+.current-weather p {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.current-weather small a {
+  color: #245b60;
+  overflow-wrap: anywhere;
+}
+
+#weather-source {
+  margin-inline-start: 0.5em;
+}
